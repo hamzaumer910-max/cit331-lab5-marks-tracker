@@ -17,5 +17,6 @@ A browser-based Marks Tracker for recording course assessments and reviewing mar
 
 ## Author
 
-- Name: [Fill in your name]
-- Roll no.: [Fill in your roll number]
+- Name: Hamza Umer 
+- Roll no.: f25-adpcs-0008
+- 
