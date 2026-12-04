@@ -9,8 +9,9 @@ const elements = {
 
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
+const body = elements.recordsBody;
 
-let records = [...sampleData];
+let records = loadRecords() ?? [...sampleData];   // saved data, or a copy of the sample
 const view = { course: "all", sort: "newest" };
 
 const sorters = {
@@ -40,11 +41,20 @@ function renderRow(record) {
   const grade = letterGrade(pct);
   const gradeCell = document.createElement("td");
   const badge = document.createElement("span");
+  const actionCell = document.createElement("td");
+  const removeButton = document.createElement("button");
 
   badge.className = "badge";
   badge.dataset.grade = grade;
   badge.textContent = grade;
   gradeCell.append(badge);
+
+  removeButton.type = "button";
+  removeButton.className = "remove";
+  removeButton.dataset.id = String(record.id);
+  removeButton.textContent = "Remove";
+  removeButton.setAttribute("aria-label", `Remove ${record.course} ${record.type}`);
+  actionCell.append(removeButton);
 
   row.append(
     makeCell(record.course),
@@ -53,7 +63,7 @@ function renderRow(record) {
     makeCell(`${Math.round(pct)}%`),
     gradeCell,
     makeCell(record.date),
-    makeCell("")
+    actionCell
   );
   return row;
 }
@@ -89,7 +99,7 @@ function render() {
   renderStats();
   renderCourseOptions();
   const rows = visibleRecords().map(renderRow);
-  elements.recordsBody.replaceChildren(...rows);
+  body.replaceChildren(...rows);
   elements.emptyMessage.hidden = rows.length > 0;
 }
 
@@ -149,11 +159,53 @@ form.addEventListener("submit", (event) => {
     date: data.date,
   });
 
+  saveRecords(records);
   form.reset();
   formMessage.textContent = "Record added.";
   render();
 });
 
-// TASK 6: add the backup and restore behavior here.
+// ===== TASK 6: storage and data tools go below this line =====
+// ---------- Remove, clear, export and import ----------
+body.addEventListener("click", (event) => {
+  const button = event.target.closest(".remove");
+  if (!button) return;
+  const id = Number(button.dataset.id);
+  records = records.filter(r => r.id !== id);
+  saveRecords(records);
+  render();
+});
+
+const jsonBox = document.querySelector("#json-box");
+const dataMessage = document.querySelector("#data-message");
+
+document.querySelector("#export-json").addEventListener("click", () => {
+  jsonBox.value = JSON.stringify(records, null, 2);
+  dataMessage.textContent = `Exported ${records.length} records.`;
+});
+
+document.querySelector("#import-json").addEventListener("click", () => {
+  const result = parseImport(jsonBox.value);
+  dataMessage.textContent = result.message;
+  if (!result.ok) return;
+  records = result.records;
+  saveRecords(records);
+  render();
+});
+
+document.querySelector("#reset-sample").addEventListener("click", () => {
+  records = [...sampleData];
+  saveRecords(records);
+  render();
+  dataMessage.textContent = "Sample data loaded.";
+});
+
+document.querySelector("#clear-all").addEventListener("click", () => {
+  if (!confirm("Delete all records?")) return;
+  records = [];
+  saveRecords(records);
+  render();
+  dataMessage.textContent = "All records deleted.";
+});
 
 render();

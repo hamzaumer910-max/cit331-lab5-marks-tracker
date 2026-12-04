@@ -54,3 +54,9 @@ Write the order you expect the D outputs to appear in, then record the observed 
 ## Validation
 
 [Write one sentence about why regex anchors matter.]
+
+## Storage and security
+
+1. [Your answer: ]
+2. [Your answer: ]
+3. [Your answer: ]
