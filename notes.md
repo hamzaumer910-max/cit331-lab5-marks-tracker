@@ -29,3 +29,20 @@ Write the order you expect the D outputs to appear in, then record the observed 
 - Before testing: [Record what you expect about function declarations and variable declarations.]
 - After testing: [Record what happened in the browser.]
 - Hoisting error lines: intentionally not active in the runnable playground.
+
+## this
+
+[Write your observations after testing the examples in the browser.]
+
+## Objects and JSON (Task 2)
+
+1. G2 and G3 look similar. Why did only G3 change the original object?
+   [Your answer: ]
+2. Why is F2 undefined, and how would you fix it?
+   [Your answer: ]
+3. When is ?? better than || ?
+   [Your answer: ]
+4. Which error name did JSON.parse produce for single-quoted text?
+   [Your answer: ]
+5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+   [Your answer: ]
