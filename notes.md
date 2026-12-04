@@ -60,3 +60,18 @@ Write the order you expect the D outputs to appear in, then record the observed 
 1. [Your answer: ]
 2. [Your answer: ]
 3. [Your answer: ]
+
+## Bug log (Task 7)
+
+| Bug | Symptom | Cause | Fix |
+|---|---|---|---|
+| Bug 1 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 2 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 3 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 4 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 5 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 6 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 7 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 8 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 9 | [Your finding] | [Your finding] | [Your finding] |
+| Bug 10 | [Your finding] | [Your finding] | [Your finding] |

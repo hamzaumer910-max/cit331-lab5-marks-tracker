@@ -1,5 +1,7 @@
 # CIT331 Lab 5 — Marks Tracker
 
+Live site: https://YOUR-USERNAME.github.io/cit331-lab5-marks-tracker/
+
 A browser-based Marks Tracker for recording course assessments and reviewing marks. The project is being built step by step as part of CIT331 Lab 5.
 
 ## Pages
