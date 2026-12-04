@@ -46,3 +46,7 @@ Write the order you expect the D outputs to appear in, then record the observed 
    [Your answer: ]
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
    [Your answer: ]
+
+## Sorting
+
+[Write one sentence about what you observed in the sorting experiment.]
